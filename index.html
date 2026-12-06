@@ -114,7 +114,7 @@ svg.i{width:24px;height:24px;fill:currentColor;flex:none}
 .t-kon{background:#e8115b}
 .t-map{background:#fff}.t-map svg{width:22px;height:28px}
 .side .tip{position:relative}
-.side .tip:hover::after{content:attr(data-t);position:absolute;left:58px;top:50%;transform:translateY(-50%);background:#282828;color:#fff;font-size:13px;padding:6px 8px;border-radius:4px;white-space:nowrap;z-index:30}
+.side .tip:hover::after{content:attr(data-t);position:absolute;left:calc(100% + 10px);top:50%;transform:translateY(-50%);background:#282828;color:#fff;font-size:19px;padding:16px 26px;border-radius:10px;box-shadow:0 12px 30px rgba(0,0,0,.6);white-space:nowrap;z-index:30}
 </style>
 <div class="main">
 <nav class="panel side" aria-label="Navigation">
@@ -259,18 +259,12 @@ svg.i{width:24px;height:24px;fill:currentColor;flex:none}
 
     <section class="view" id="v-clothing">
       <h2 class="h2">Clothing</h2>
-      <p class="mut" data-i="soon">Die Kollektion kommt bald.</p>
+      <div class="csec" id="sec-men"><h3 class="ch">Men</h3><div class="pgrid"><div class="pcard"><div class="pimg"></div><div class="pinfo"><b>Kommt bald</b><span>Collection ONE</span></div></div><div class="pcard"><div class="pimg"></div><div class="pinfo"><b>Kommt bald</b><span>Collection ONE</span></div></div><div class="pcard"><div class="pimg"></div><div class="pinfo"><b>Kommt bald</b><span>Collection ONE</span></div></div><div class="pcard"><div class="pimg"></div><div class="pinfo"><b>Kommt bald</b><span>Collection ONE</span></div></div></div></div>
+      <div class="csec" id="sec-women"><h3 class="ch">Women</h3><div class="pgrid"><div class="pcard"><div class="pimg"></div><div class="pinfo"><b>Kommt bald</b><span>Collection ONE</span></div></div><div class="pcard"><div class="pimg"></div><div class="pinfo"><b>Kommt bald</b><span>Collection ONE</span></div></div><div class="pcard"><div class="pimg"></div><div class="pinfo"><b>Kommt bald</b><span>Collection ONE</span></div></div><div class="pcard"><div class="pimg"></div><div class="pinfo"><b>Kommt bald</b><span>Collection ONE</span></div></div></div></div>
     </section>
 
-    <section class="view" id="v-women">
-      <h2 class="h2">Women</h2>
-      <p class="mut">Die Kollektion kommt bald.</p>
-    </section>
-
-    <section class="view" id="v-men">
-      <h2 class="h2">Men</h2>
-      <p class="mut">Die Kollektion kommt bald.</p>
-    </section>
+    <section class="view" id="v-women"></section>
+    <section class="view" id="v-men"></section>
 
     <section class="view" id="v-jewelry">
       <h2 class="h2">Jewelry</h2>
@@ -449,7 +443,7 @@ body.mob .side .sep{width:2px;height:30px;margin:0 4px}
 .big::after{background:none!important}
 .yt{background:linear-gradient(180deg,rgba(0,0,0,0) 55%,rgba(0,0,0,.75) 100%),var(--aboutimg) center 30%/cover no-repeat #111!important}
 body.abt .panel.rp{background:linear-gradient(rgba(0,0,0,.25),rgba(0,0,0,.25)),var(--aboutimg) center 30%/cover no-repeat #111!important}
-body.abt .rp .yt,body.abt .rp .stk>div,body.abt .rp .stk .werte{background:linear-gradient(135deg,rgba(42,13,20,.45),rgba(74,22,34,.35))!important;border:1.5px solid rgba(255,255,255,.9);box-sizing:border-box}
+body.abt .rp .yt,body.abt .rp .stk>div,body.abt .rp .stk .werte{background:linear-gradient(135deg,rgba(20,20,20,.5),rgba(40,40,40,.4))!important;border:1.5px solid rgba(255,255,255,.9);box-sizing:border-box}
 .yt .meta{background:none!important}
 </style>
 <style>
@@ -584,7 +578,7 @@ body.mob #v-about .ab-txt{font-size:16px}
 </style>
 <style>
 body.abt .rp .yt .meta p,body.abt .rp .stk span{text-shadow:0 2px 8px rgba(0,0,0,.85)!important}
-body.abt .rp .yt .meta p{color:#fff!important}.rp .yt .meta p.umtxt{font-size:.82em;line-height:1.4;white-space:normal;overflow:visible;text-overflow:clip;margin-top:6px;max-width:100%}
+body.abt .rp .yt .meta p,body.abt .rp .stk .lbl span small{color:#fff!important;opacity:1!important}.rp .yt .meta p.umtxt{font-size:.82em;line-height:1.4;white-space:normal;overflow:visible;text-overflow:clip;margin-top:6px;max-width:100%}
 </style>
 <style>
 #v-about .aboutimg{background:linear-gradient(135deg,#2a0d14,#4a1622)!important;border-radius:8px}
@@ -592,7 +586,7 @@ body.abt .rp .yt .meta p{color:#fff!important}.rp .yt .meta p.umtxt{font-size:.8
 body.mob #v-about .aboutimg{aspect-ratio:3/4}
 </style>
 <style>
-.ab-logo{display:block;height:68px;width:auto;margin:0 auto 18px;filter:drop-shadow(0 3px 10px rgba(0,0,0,.6));transition:transform .2s ease}.ab-logo:hover{transform:translateY(-3px) scale(1.06)}.ab-btn{display:inline-block;transition:transform .2s ease,background .2s ease}.ab-btn:hover{transform:translateY(-3px) scale(1.06)}
+.ab-logo{display:block;height:68px;width:auto;margin:0 auto 18px;filter:drop-shadow(0 3px 10px rgba(0,0,0,.6));transition:transform .2s ease}.ab-logo:hover{transform:translateY(-3px) scale(1.06)}body.clo .panel.rp{background:var(--aboutimg) center 30%/cover no-repeat #111!important}body.clo .rp>*{display:none!important}body.mob.clo .panel.rp{height:560px;min-height:560px}.csec{margin-top:22px;scroll-margin-top:12px}.ch{font-family:"Damion",cursive;font-weight:400;font-size:30px;color:#fff;margin:0 0 12px}.pgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.pcard{border-radius:10px;overflow:hidden;background:#181818;transition:transform .2s ease;cursor:default}.pcard:hover{transform:translateY(-4px)}.pimg{aspect-ratio:4/5;background:linear-gradient(135deg,#2a0d14,#4a1622)}.pinfo{padding:10px 12px;display:flex;flex-direction:column;gap:2px;font-family:"Damion",cursive}.pinfo b{font-weight:400;font-size:18px;color:#fff}.pinfo span{font-size:15px;color:#ff9db4}body.mob .csec{scroll-margin-top:200px}body.mob .pgrid{grid-template-columns:repeat(2,1fr);gap:12px}.hlogo img{transition:transform .2s ease}.hlogo img:hover,.hlogo img:active{transform:translateY(-3px) scale(1.06)}.ab-btn{display:inline-block;transition:transform .2s ease,background .2s ease}.ab-btn:hover{transform:translateY(-3px) scale(1.06)}
 body.mob .ab-logo{height:58px}
 </style>
 <style>
@@ -828,10 +822,10 @@ addEventListener('resize',fit);addEventListener('hashchange',fit);fit();
 
 /* ---- Views über #hash (Pfeile = Browser-Verlauf) ---- */
 const views=['home','about','shop','clothing','women','men','jewelry','scents','kontakt','newsletter','agb','impressum'];
-const show=()=>{const v=views.includes(location.hash.slice(1))?location.hash.slice(1):'home';
-  views.forEach(x=>document.getElementById('v-'+x).classList.toggle('on',x===v));document.body.classList.toggle('abt',v==='about');
+const show=()=>{let v=views.includes(location.hash.slice(1))?location.hash.slice(1):'home';const sec=(v==='men'||v==='women')?v:null;if(sec)v='clothing';
+  views.forEach(x=>document.getElementById('v-'+x).classList.toggle('on',x===v));document.body.classList.toggle('abt',v==='about');document.body.classList.toggle('clo',v==='clothing');
   document.querySelectorAll('.tile').forEach(t=>t.classList.toggle('on',t.dataset.v===v));
-  document.getElementById('center').scrollTop=0};
+  document.getElementById('center').scrollTop=0;if(sec)requestAnimationFrame(()=>document.getElementById('sec-'+sec).scrollIntoView({behavior:'smooth',block:'start'}))};
 addEventListener('hashchange',show);show();
 document.getElementById('back').onclick=()=>history.back();
 document.getElementById('fwd').onclick=()=>history.forward();
