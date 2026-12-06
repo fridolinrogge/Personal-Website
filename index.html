@@ -539,7 +539,9 @@ body.mob .bigwrap{padding:14px}
 body.mob .bigwrap .big{margin:0}
 </style>
 <style>
-body.mob{padding-bottom:96px}
+body.mob .bar.float{position:fixed!important;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:45;animation:none!important}
+body.mob.barfloat{padding-bottom:96px}
+#barSlot{display:none}body.mob #barSlot{display:block}
 </style>
 <style>
 /* ===== Animationen ===== */
@@ -588,6 +590,13 @@ const d=5+Math.random()*4;p.style.animationDuration=d+'s';p.style.transform='sca
 const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15}):null;
 const tag=()=>{if(!document.body.classList.contains('mob')||!io)return;document.querySelectorAll('.big,.rp,.bar,.vol').forEach(el=>{if(!el.classList.contains('reveal')){const r=el.getBoundingClientRect();if(r.top>innerHeight){el.classList.add('reveal');io.observe(el)}}})};
 addEventListener('load',()=>setTimeout(tag,50));
+{const bar=document.querySelector('.bar');window.__barCheck=()=>{const sl=document.getElementById('barSlot');if(!document.body.classList.contains('mob')||!sl)return;
+ const fl=bar.classList.contains('float');const ref=fl?sl.getBoundingClientRect():bar.getBoundingClientRect();
+ const should=ref.bottom<0||ref.top>innerHeight;
+ if(should&&!fl){sl.style.height=bar.offsetHeight+'px';document.body.appendChild(bar);bar.classList.add('float');document.body.classList.add('barfloat')}
+ else if(!should&&fl){bar.classList.remove('float');sl.after(bar);document.body.classList.remove('barfloat');sl.style.height='0'}};
+ addEventListener('scroll',window.__barCheck,{passive:true});addEventListener('resize',window.__barCheck);setTimeout(window.__barCheck,300)}
+
 {const ws=[...document.querySelectorAll('.socwrap')];const closeAll=x=>ws.forEach(w=>{if(w!==x)w.classList.remove('open')});
 document.getElementById('socBtn').addEventListener('click',e=>{e.stopPropagation();const w=e.currentTarget.closest('.socwrap');closeAll(w);w.classList.toggle('open')});
 document.querySelector('.clowrap .tile').addEventListener('click',e=>{if(document.body.classList.contains('mob')){e.preventDefault();e.stopPropagation();const w=e.currentTarget.closest('.socwrap');closeAll(w);w.classList.toggle('open')}});
@@ -688,7 +697,7 @@ body.mob .big .cap b{font-size:20px}
 body.mob .rp{overflow:visible;padding:14px}
 body.mob .meta h3{font-size:22px}
 body.mob .vol{justify-content:center;gap:28px;padding:18px 0 6px}
-body.mob .bar{position:fixed!important;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:45;animation:none!important;display:flex;align-items:center;gap:10px;padding:8px 10px 10px;border-radius:10px;background:#2a2a2a;box-shadow:0 8px 24px rgba(0,0,0,.6)}
+body.mob .bar{position:relative;display:flex;align-items:center;gap:10px;padding:8px 10px 10px;border-radius:10px;background:#2a2a2a;box-shadow:0 8px 24px rgba(0,0,0,.6)}
 body.mob .now{flex:1;min-width:0;gap:10px}
 body.mob .maps{width:44px;height:44px}
 body.mob .maps svg{width:22px;height:28px}
@@ -736,7 +745,8 @@ const fit=()=>{const w=innerWidth,mob=w<700;document.body.classList.toggle('mob'
   {const bigEl=document.querySelector('.big'),rpEl=mainEl.querySelector('.rp');let bw=document.getElementById('bigWrap');if(!bw){bw=document.createElement('div');bw.id='bigWrap';bw.className='panel bigwrap'}
    if(mob){if(bigEl.parentNode!==bw)bw.appendChild(bigEl);if(bw.previousElementSibling!==rpEl)rpEl.after(bw);bw.style.display=onHome?'':'none'}
    else{if(bigEl.previousElementSibling!==heroEl)heroEl.after(bigEl);if(bw.parentNode)bw.remove()}}
-  if(mob&&barEl.parentNode!==document.body)document.body.appendChild(barEl);if(!mob&&barEl.parentNode!==app)mainEl.after(barEl);
+  if(mob){let sl=document.getElementById('barSlot');if(!sl){sl=document.createElement('div');sl.id='barSlot'}const anchor=onHome?heroEl:cenEl;if(anchor.nextElementSibling!==sl)anchor.after(sl);if(!barEl.classList.contains('float')&&barEl.previousElementSibling!==sl)sl.after(barEl);window.__barCheck&&window.__barCheck()}
+  else{barEl.classList.remove('float');document.body.classList.remove('barfloat');if(barEl.parentNode===document.body)mainEl.after(barEl);const sl=document.getElementById('barSlot');if(sl)sl.style.height='0'}if(!mob&&barEl.parentNode!==app)mainEl.after(barEl);
   if(mob){app.classList.remove('fit');app.style.transform='';return}
   const h=innerHeight,k=Math.min(w/1266,h/728);app.classList.add('fit');
   app.style.transform=`translate(${(w-1266*k)/2}px,${(h-728*k)/2}px) scale(${k})`};
