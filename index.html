@@ -898,7 +898,7 @@ document.getElementById('shareBtn')?.addEventListener('click',async()=>{const ur
 
 /* ---- Rose in der Leiste: gleitet mit dem Cursor über Clothing, Jewelry und Scents ---- */
 {
-const side=document.querySelector('.side'),rose=document.getElementById('rose'),shop=[...side.querySelectorAll('.t-home,.t-shop,.t-sce,.t-about,#socBtn')];
+const side=document.querySelector('.side'),rose=document.getElementById('rose'),shop=[...side.querySelectorAll('.t-home,.t-shop,.t-sce,.t-about')];
 let cx=0,cy=0,tx=0,ty=0,raf=0;
 const centre=t=>{const r=t.getBoundingClientRect(),q=side.getBoundingClientRect(),k=q.height/side.offsetHeight||1;return{x:(r.left-q.left)/k+t.offsetWidth/2,y:(r.top-q.top)/k+t.offsetHeight/2}};
 const home=()=>{const a=shop.find(t=>t.classList.contains('on'))||side.querySelector('.t-home');const c=centre(a);tx=c.x;ty=c.y};
