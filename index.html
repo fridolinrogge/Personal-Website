@@ -539,7 +539,8 @@ body.mob .bigwrap{padding:14px}
 body.mob .bigwrap .big{margin:0}
 </style>
 <style>
-body.mob .bar.float{position:fixed!important;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:45;animation:none!important}
+body.mob .bar.float{position:fixed!important;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:45;animation:barIn .25s ease-out both!important}
+@keyframes barIn{from{transform:translateY(30px);opacity:0}to{transform:none;opacity:1}}
 body.mob.barfloat{padding-bottom:96px}
 #barSlot{display:none}body.mob #barSlot{display:block}
 </style>
@@ -592,7 +593,7 @@ const tag=()=>{if(!document.body.classList.contains('mob')||!io)return;document.
 addEventListener('load',()=>setTimeout(tag,50));
 {const bar=document.querySelector('.bar');window.__barCheck=()=>{const sl=document.getElementById('barSlot');if(!document.body.classList.contains('mob')||!sl)return;
  const fl=bar.classList.contains('float');const ref=fl?sl.getBoundingClientRect():bar.getBoundingClientRect();
- const should=ref.bottom<0||ref.top>innerHeight;
+ const thr=document.querySelector('.side').getBoundingClientRect().bottom;const should=ref.top<thr+4||ref.top>innerHeight;
  if(should&&!fl){sl.style.height=bar.offsetHeight+'px';document.body.appendChild(bar);bar.classList.add('float');document.body.classList.add('barfloat')}
  else if(!should&&fl){bar.classList.remove('float');sl.after(bar);document.body.classList.remove('barfloat');sl.style.height='0'}};
  addEventListener('scroll',window.__barCheck,{passive:true});addEventListener('resize',window.__barCheck);setTimeout(window.__barCheck,300)}
