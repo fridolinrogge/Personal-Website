@@ -540,7 +540,7 @@ addEventListener('load',()=>setTimeout(tag,50));
 {const bc=document.getElementById('botchat'),bot=document.querySelector('.maps.kon'),ht=document.getElementById('helpTxt'),ty=document.getElementById('bcTyping'),msg=document.getElementById('bcMsg'),opts=document.getElementById('bcOpts');
 const open=e=>{e.preventDefault();if(!bc.hidden)return;bc.hidden=false;ty.hidden=false;msg.hidden=true;opts.hidden=true;bot.classList.remove('poke');void bot.offsetWidth;bot.classList.add('poke');setTimeout(()=>{ty.hidden=true;msg.hidden=false;setTimeout(()=>opts.hidden=false,350)},900)};
 const close=()=>{bc.hidden=true};
-bot.addEventListener('click',open);ht.addEventListener('click',open);document.getElementById('bcX').onclick=close;
+bot.addEventListener('click',open);ht.addEventListener('click',open);[bot,ht].forEach(el=>el.addEventListener('mouseenter',e=>{if(!document.body.classList.contains('mob'))open(e)}));document.getElementById('bcX').onclick=close;
 bc.querySelectorAll('.bc-opts a').forEach(a=>a.addEventListener('click',close));
 document.addEventListener('click',e=>{if(!bc.hidden&&!e.target.closest('#botchat,.now'))close()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')close()})}
