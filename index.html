@@ -250,7 +250,7 @@ html body.abt:not(.mob) .panel.rp>div.rplogo,.rplogo{display:none!important}</st
     <section class="view" id="v-about">
       <div class="aboutimg" role="img" aria-label="Über mich – fashion by fridolin"></div>
       <div class="abx" aria-hidden="false">
-          <div class="abx-w abx-l"><b>Warum?</b><small>Aus Leidenschaft<br>und Liebe zur<br>Kunst.</small></div>
+          <div class="abx-w abx-l"><b>Warum?</b><small>Aus Leidenschaft<br>und Liebe zur Kunst.</small></div>
           <div class="abx-w abx-r"><b>Wie?</b><small>Mit Qualität<br>und Kreativität.</small></div>
           <div class="abx-p"><h3>Philosophie</h3><p>Fashion entsteht, wenn Mode auf Kunst trifft. Sie ist ein Zustand, der den Charakter einer Person widerspiegelt. Sie entwickelt und verändert sich im Laufe der Zeit. Doch sollten wir nicht denken, dass wir uns ihr aussetzen oder anpassen müssen.</p></div>
           <div class="abx-s"><span>Was ich sonst so mache?</span><div class="abx-soc"></div></div>
@@ -1056,6 +1056,6 @@ document.querySelectorAll('.pcard .pslide').forEach(window.__rot);
 </script>
 <script>(()=>{const r=document.querySelector('.mysoc .soc-row'),t=document.querySelector('.abx-soc');if(r&&t)t.innerHTML=r.innerHTML;const l=document.querySelector('.ab-logo'),rp=document.querySelector('.panel.rp');if(l&&rp){const c=document.createElement('div');c.className='rplogo';const u='url("'+l.src+'")';c.style.webkitMaskImage=u;c.style.maskImage=u;const im=new Image();im.onload=()=>{c.style.aspectRatio=im.naturalWidth+'/'+im.naturalHeight};im.src=l.src;rp.appendChild(c)}})();</script><script>(()=>{const ab=document.querySelector('#v-about .about'),lg=document.querySelector('#v-about .ab-logo'),q=c=>document.querySelector('.abx '+c);let T=[],run=false;
 const reset=()=>{T.forEach(clearTimeout);T=[];run=false;ab&&ab.classList.remove('gone');document.querySelectorAll('.abx>div').forEach(e=>e.classList.remove('show'))};
-const go=()=>{if(run||document.body.classList.contains('mob')||!document.body.classList.contains('abt'))return;run=true;ab.classList.add('gone');q('.abx-p').classList.add('show');T.push(setTimeout(()=>q('.abx-l').classList.add('show'),3000));T.push(setTimeout(()=>q('.abx-r').classList.add('show'),6000));T.push(setTimeout(()=>q('.abx-s').classList.add('show'),9000))};
+const go=()=>{if(run||document.body.classList.contains('mob')||!document.body.classList.contains('abt'))return;run=true;ab.classList.add('gone');q('.abx-p').classList.add('show');T.push(setTimeout(()=>q('.abx-l').classList.add('show'),700));T.push(setTimeout(()=>q('.abx-r').classList.add('show'),1400));T.push(setTimeout(()=>q('.abx-s').classList.add('show'),2100))};
 lg&&lg.addEventListener('mouseenter',go);lg&&lg.addEventListener('click',go);addEventListener('hashchange',reset)})();</script></body>
 </html>
