@@ -685,7 +685,7 @@ const au=new Audio();au.preload='metadata';au.volume=.5;
 const pp=document.getElementById('pp'),ppPath=document.getElementById('ppPath'),shuf=document.getElementById('shuf'),rep=document.getElementById('rep');
 const fmt=t=>isFinite(t)?Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0'):'0:00';
 let cur=0,userPaused=false;
-const load=i=>{cur=(i+tracks.length)%tracks.length;au.src=W+tracks[cur][1];pp.title='Mozart – '+tracks[cur][0];document.getElementById('tBar').title=pp.title};
+const load=i=>{cur=(i+tracks.length)%tracks.length;try{localStorage.setItem('fbf-last-track',cur)}catch(e){};au.src=W+tracks[cur][1];pp.title='Mozart – '+tracks[cur][0];document.getElementById('tBar').title=pp.title};
 const setIcon=()=>{const on=!au.paused;ppPath.setAttribute('d',on?'M6 4h4v16H6zm8 0h4v16h-4z':'M7 4v16l13-8z');pp.setAttribute('aria-label',on?'Pause':'Abspielen')};
 const play=()=>au.play().catch(()=>{});
 const step=d=>{let i=cur+d;if(shuf.getAttribute('aria-pressed')==='true'&&tracks.length>1){do{i=Math.floor(Math.random()*tracks.length)}while(i===cur)}load(i);play()};
@@ -698,7 +698,8 @@ document.getElementById('nextT').addEventListener('click',()=>{userPaused=false;
 document.getElementById('prevT').addEventListener('click',()=>{userPaused=false;if(au.currentTime>3){au.currentTime=0;play()}else step(-1)});
 [shuf,rep].forEach(b=>b.addEventListener('click',()=>b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true')));
 document.getElementById('tBar').addEventListener('click',e=>{const r=e.currentTarget.getBoundingClientRect();if(au.duration)au.currentTime=(e.clientX-r.left)/r.width*au.duration});
-load(0);
+{let last=-1;try{last=parseInt(localStorage.getItem('fbf-last-track'),10)}catch(e){}
+ let i;do{i=Math.floor(Math.random()*tracks.length)}while(tracks.length>1&&i===last);load(i)}
 /* Musik startet nur über den Play-Button */
 }
 </script>
