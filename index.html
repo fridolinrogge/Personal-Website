@@ -810,7 +810,7 @@ const go=()=>{if(!raf)raf=requestAnimationFrame(loop)};
 const first=centre(shop[0]),last=centre(shop[shop.length-1]);
 side.addEventListener('pointermove',e=>{const r=side.getBoundingClientRect(),k=r.height/side.offsetHeight||1,mob=document.body.classList.contains('mob');
   const a=centre(shop[0]),b=centre(shop[shop.length-1]);
-  if(mob){const x=(e.clientX-r.left)/k;tx=Math.min(Math.max(x,a.x),b.x);ty=a.y}else{const y=(e.clientY-r.top)/k;ty=Math.min(Math.max(y,a.y),b.y);tx=a.x}go()});
+  const v=mob?(e.clientX-r.left)/k:(e.clientY-r.top)/k;let best=null,bd=1e9;shop.forEach(t=>{const c=centre(t),d=Math.abs((mob?c.x:c.y)-v);if(d<bd){bd=d;best=c}});tx=best.x;ty=best.y;go()});
 side.addEventListener('pointerleave',()=>{home();go()});
 shop.forEach(t=>t.addEventListener('click',()=>setTimeout(()=>{home();go()},50)));
 addEventListener('hashchange',()=>setTimeout(()=>{home();go()},60));addEventListener('resize',()=>{home();cx=tx;cy=ty;go()});
