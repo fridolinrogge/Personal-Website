@@ -436,7 +436,8 @@ a.big:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(0,0,0,.6)}
 </style>
 <style>
 @keyframes mpop{0%{opacity:0;transform:scale(.45)}60%{opacity:1;transform:scale(1.1)}80%{transform:scale(.96)}100%{transform:scale(1)}}
-.modal.on .mbox{animation:mpop .55s cubic-bezier(.34,1.56,.64,1) both}
+.modal.on .mbox{animation:mgentle .8s cubic-bezier(.22,.8,.3,1) both}
+@keyframes mgentle{from{opacity:0;transform:translateY(14px) scale(.94)}to{opacity:1;transform:none}}
 </style>
 <style>
 /* ===== Animationen ===== */
@@ -510,7 +511,7 @@ input,textarea{cursor:text}
 @keyframes ring{0%{transform:rotate(0)}10%{transform:rotate(18deg)}20%{transform:rotate(-16deg)}30%{transform:rotate(13deg)}40%{transform:rotate(-11deg)}50%{transform:rotate(8deg)}60%{transform:rotate(-6deg)}70%{transform:rotate(4deg)}80%{transform:rotate(-2deg)}100%{transform:rotate(0)}}
 #bell{position:relative}#bell.ring,body.pop #bell{color:#fff}body.pop #bell{z-index:60;background:rgba(255,255,255,.12)}#bell.ring svg{animation:ring 1s ease-in-out;transform-origin:50% 8%}
 .modal{position:fixed;inset:0;z-index:50;display:none;place-items:center;background:rgba(0,0,0,.65)}
-.modal.on{display:grid;animation:fade .2s ease}
+.modal.on{display:grid;animation:fade .7s ease}
 @keyframes fade{from{opacity:0}to{opacity:1}}
 .mbox{position:relative;width:440px;max-width:calc(100% - 32px);background:#282828;border-radius:8px;padding:32px;box-shadow:0 16px 48px rgba(0,0,0,.6);text-align:center}
 .mbox .mb{width:56px;height:56px;margin:0 auto 14px;border-radius:50%;background:var(--red);display:grid;place-items:center}
@@ -673,7 +674,7 @@ bell.addEventListener('animationend',()=>bell.classList.remove('ring'));
 bell.addEventListener('mouseenter',()=>{if(!modal.classList.contains('on'))openPop();else ring()});
 bell.addEventListener('click',e=>{e.preventDefault();openPop()});
 let lastFocus=null;
-let ringT=0;const openPop=()=>{ring();clearInterval(ringT);ringT=setInterval(ring,2200);lastFocus=document.activeElement;modal.classList.add('on');document.body.classList.add('pop');setTimeout(()=>document.getElementById('pe').focus(),60)};
+let ringT=0;const openPop=()=>{ring();clearInterval(ringT);lastFocus=document.activeElement;modal.classList.add('on');document.body.classList.add('pop');setTimeout(()=>document.getElementById('pe').focus(),60)};
 const closePop=()=>{lastClose=Date.now();clearInterval(ringT);modal.classList.remove('on');document.body.classList.remove('pop');if(lastFocus)lastFocus.focus()};
 let shown=false;try{shown=sessionStorage.getItem('bnd-pop')==='1'}catch(e){}
 let lastClose=0;document.addEventListener('mouseout',e=>{if(e.relatedTarget||e.clientY>10||modal.classList.contains('on')||Date.now()-lastClose<4000)return;openPop()});
