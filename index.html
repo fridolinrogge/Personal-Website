@@ -803,7 +803,7 @@ document.getElementById('shareBtn')?.addEventListener('click',async()=>{const ur
 {
 const side=document.querySelector('.side'),rose=document.getElementById('rose'),shop=[...side.querySelectorAll('.t-home,.t-shop,.t-sce,.t-about')];
 let cx=0,cy=0,tx=0,ty=0,raf=0;
-const centre=t=>({x:t.offsetLeft+t.offsetWidth/2,y:t.offsetTop+t.offsetHeight/2});
+const centre=t=>{const r=t.getBoundingClientRect(),q=side.getBoundingClientRect(),k=q.height/side.offsetHeight||1;return{x:(r.left-q.left)/k+t.offsetWidth/2,y:(r.top-q.top)/k+t.offsetHeight/2}};
 const home=()=>{const a=shop.find(t=>t.classList.contains('on'))||shop[0];const c=centre(a);tx=c.x;ty=c.y};
 const loop=()=>{cx+=(tx-cx)*.16;cy+=(ty-cy)*.16;rose.style.transform=`translate(${cx-29}px,${cy-29}px)`;if(Math.abs(tx-cx)+Math.abs(ty-cy)>.3)raf=requestAnimationFrame(loop);else raf=0};
 const go=()=>{if(!raf)raf=requestAnimationFrame(loop)};
