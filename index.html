@@ -462,6 +462,10 @@ body.mob .stk .lbl span{font-size:24px}
 body.mob .stk .lbl span{font-size:20px!important}
 </style>
 <style>
+@keyframes nudge{0%,100%{transform:scale(1)}30%{transform:scale(1.18)}60%{transform:scale(.95)}}
+.pp.nudge{animation:nudge .6s ease;box-shadow:0 0 0 6px rgba(212,80,111,.35)}
+</style>
+<style>
 /* ===== Animationen ===== */
 @keyframes inUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 @keyframes inFade{from{opacity:0}to{opacity:1}}
@@ -761,7 +765,11 @@ au.addEventListener('play',setIcon);au.addEventListener('pause',setIcon);
 au.addEventListener('loadedmetadata',()=>{document.getElementById('tDur').textContent=fmt(au.duration)});
 au.addEventListener('timeupdate',()=>{document.getElementById('tCur').textContent=fmt(au.currentTime);document.getElementById('tFill').style.width=(au.duration?au.currentTime/au.duration*100:0)+'%'});
 au.addEventListener('ended',()=>{if(rep.getAttribute('aria-pressed')==='true'){au.currentTime=0;play()}else step(1)});
-document.getElementById('streamNow').addEventListener('click',e=>{e.preventDefault();userPaused=false;play()});
+{const sn=document.getElementById('streamNow'),sb=sn.querySelector('b');const PL={de:'Drück Play!',en:'Press play!',fr:'Appuie sur play !',it:'Premi play!',es:'¡Dale a play!',zh:'点击播放！'};let tO=0;
+const hint=()=>{clearTimeout(tO);sb.textContent=PL[lang]||PL.de;pp.classList.remove('nudge');void pp.offsetWidth;pp.classList.add('nudge')};
+const back=()=>{clearTimeout(tO);tO=setTimeout(()=>{sb.textContent=(T[lang]&&T[lang].ask)||base.ask},1800)};
+sn.addEventListener('mouseenter',hint);sn.addEventListener('mouseleave',back);sn.addEventListener('click',e=>{e.preventDefault();hint();back()});
+pp.addEventListener('animationend',()=>pp.classList.remove('nudge'))}
 pp.addEventListener('click',()=>{if(au.paused){userPaused=false;play()}else{userPaused=true;au.pause()}});
 document.getElementById('nextT').addEventListener('click',()=>{userPaused=false;step(1)});
 document.getElementById('prevT').addEventListener('click',()=>{userPaused=false;if(au.currentTime>3){au.currentTime=0;play()}else step(-1)});
