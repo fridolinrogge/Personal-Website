@@ -491,6 +491,9 @@ body.mob .stk .lbl span{font-size:20px!important}
 body.mob .botchat{left:12px;right:12px;width:auto;bottom:auto;top:30%}
 </style>
 <style>
+#shuf,#rep{pointer-events:none!important;cursor:default!important;transform:none!important;color:var(--mut)!important;background:none!important}
+</style>
+<style>
 /* ===== Animationen ===== */
 @keyframes inUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 @keyframes inFade{from{opacity:0}to{opacity:1}}
@@ -801,7 +804,7 @@ au.addEventListener('ended',()=>{if(rep.getAttribute('aria-pressed')==='true'){a
 pp.addEventListener('click',()=>{if(au.paused){userPaused=false;play()}else{userPaused=true;au.pause()}});
 document.getElementById('nextT').addEventListener('click',()=>{step(1)});
 document.getElementById('prevT').addEventListener('click',()=>{if(au.currentTime>3){au.currentTime=0}else step(-1)});
-[shuf,rep].forEach(b=>b.addEventListener('click',()=>b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true')));
+[shuf,rep].forEach(b=>{b.setAttribute('aria-pressed','false');b.disabled=true;b.tabIndex=-1});
 document.getElementById('tBar').addEventListener('click',e=>{const r=e.currentTarget.getBoundingClientRect();if(au.duration)au.currentTime=(e.clientX-r.left)/r.width*au.duration});
 {let last=-1;try{last=parseInt(localStorage.getItem('fbf-last-track'),10)}catch(e){}
  let i;do{i=Math.floor(Math.random()*tracks.length)}while(tracks.length>1&&i===last);load(i)}
