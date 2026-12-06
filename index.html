@@ -674,9 +674,9 @@ bell.addEventListener('mouseenter',()=>{if(!modal.classList.contains('on'))openP
 bell.addEventListener('click',e=>{e.preventDefault();openPop()});
 let lastFocus=null;
 let ringT=0;const openPop=()=>{ring();clearInterval(ringT);ringT=setInterval(ring,2200);lastFocus=document.activeElement;modal.classList.add('on');document.body.classList.add('pop');setTimeout(()=>document.getElementById('pe').focus(),60)};
-const closePop=()=>{clearInterval(ringT);modal.classList.remove('on');document.body.classList.remove('pop');if(lastFocus)lastFocus.focus()};
+const closePop=()=>{lastClose=Date.now();clearInterval(ringT);modal.classList.remove('on');document.body.classList.remove('pop');if(lastFocus)lastFocus.focus()};
 let shown=false;try{shown=sessionStorage.getItem('bnd-pop')==='1'}catch(e){}
-document.addEventListener('mouseout',e=>{if(shown||e.relatedTarget||e.clientY>10)return;shown=true;try{sessionStorage.setItem('bnd-pop','1')}catch(err){}openPop()});
+let lastClose=0;document.addEventListener('mouseout',e=>{if(e.relatedTarget||e.clientY>10||modal.classList.contains('on')||Date.now()-lastClose<4000)return;openPop()});
 document.getElementById('nlX').onclick=closePop;document.getElementById('nlNo').onclick=closePop;
 modal.addEventListener('click',e=>{if(e.target===modal)closePop()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.classList.contains('on'))closePop()});
