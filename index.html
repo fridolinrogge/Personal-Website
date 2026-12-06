@@ -336,10 +336,20 @@ svg.i{width:24px;height:24px;fill:currentColor;flex:none}
 .vol .i{width:16px;height:16px}
 .vol .tr{width:93px;height:4px;border-radius:2px;background:#fff}
 </style>
+<div class="botchat" id="botchat" role="dialog" aria-label="Hilfe" hidden>
+  <button class="bc-x" id="bcX" aria-label="Schließen">×</button>
+  <p class="bc-q"><span id="bcTyping" class="bc-dots"><i></i><i></i><i></i></span><span id="bcMsg" hidden>Hi! 👋 Wie kann ich dir helfen?</span></p>
+  <div class="bc-opts" id="bcOpts" hidden>
+    <a href="#clothing">Kollektion ansehen</a>
+    <a href="#jewelry">Schmuck</a>
+    <a href="#scents">Düfte</a>
+    <a href="#kontakt">Frage stellen / Kontakt</a>
+  </div>
+</div>
 <footer class="bar">
   <div class="now">
     <a class="maps kon" href="#kontakt" aria-label="Kontakt"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.8v2.4"/><circle cx="12" cy="2.4" r=".9" fill="#fff" stroke="none"/><rect x="5" y="5.2" width="14" height="11" rx="4"/><circle cx="9.5" cy="10.2" r="1.3" fill="#fff" stroke="none"/><circle cx="14.5" cy="10.2" r="1.3" fill="#fff" stroke="none"/><path d="M9.8 13.2q2.2 1.6 4.4 0"/><path d="M3.2 9.4v3.4M20.8 9.4v3.4"/><path d="M8.5 16.2v2.2a1.6 1.6 0 0 0 1.6 1.6h3.8a1.6 1.6 0 0 0 1.6-1.6v-2.2"/></svg></a>
-    <a href="#" id="streamNow"><b data-i="ask">Jetzt streamen</b></a>
+    <a href="#kontakt" id="helpTxt"><b data-i="ask">Brauchst du Hilfe?</b></a>
   </div>
   <div class="ctl">
     <div class="row">
@@ -466,6 +476,21 @@ body.mob .stk .lbl span{font-size:20px!important}
 .pp.nudge{animation:nudge .6s ease;box-shadow:0 0 0 6px rgba(212,80,111,.35)}
 </style>
 <style>
+/* Bot-Hilfe */
+.botchat{position:fixed;left:16px;bottom:96px;z-index:70;width:280px;background:#282828;border-radius:16px 16px 16px 4px;padding:16px 16px 14px;box-shadow:0 14px 40px rgba(0,0,0,.6);animation:mgentle .5s cubic-bezier(.22,.8,.3,1) both}
+.botchat[hidden]{display:none}
+.bc-x{position:absolute;right:8px;top:4px;background:none;border:0;color:#aaa;font-size:22px;line-height:1}
+.bc-q{margin:0 0 10px;font-size:20px;color:#fff;padding-right:18px}
+.bc-opts{display:grid;gap:8px}
+.bc-opts[hidden]{display:none}
+.bc-opts a{display:block;padding:9px 14px;border-radius:999px;background:linear-gradient(135deg,#9b1b30,#5e0a17);color:#fff;font-size:17px;text-align:center}
+.bc-opts a:hover{filter:brightness(1.15)}
+.bc-dots{display:inline-flex;gap:5px;padding:6px 0}.bc-dots i{width:7px;height:7px;border-radius:50%;background:#bbb;animation:bcd 1s infinite}.bc-dots i:nth-child(2){animation-delay:.15s}.bc-dots i:nth-child(3){animation-delay:.3s}
+.bc-dots[hidden],#bcMsg[hidden]{display:none!important}
+@keyframes bcd{0%,60%,100%{opacity:.3;transform:none}30%{opacity:1;transform:translateY(-3px)}}
+body.mob .botchat{left:12px;right:12px;width:auto;bottom:auto;top:30%}
+</style>
+<style>
 /* ===== Animationen ===== */
 @keyframes inUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 @keyframes inFade{from{opacity:0}to{opacity:1}}
@@ -512,6 +537,14 @@ const d=5+Math.random()*4;p.style.animationDuration=d+'s';p.style.transform='sca
 const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15}):null;
 const tag=()=>{if(!document.body.classList.contains('mob')||!io)return;document.querySelectorAll('.big,.rp,.bar,.vol').forEach(el=>{if(!el.classList.contains('reveal')){const r=el.getBoundingClientRect();if(r.top>innerHeight){el.classList.add('reveal');io.observe(el)}}})};
 addEventListener('load',()=>setTimeout(tag,50));
+{const bc=document.getElementById('botchat'),bot=document.querySelector('.maps.kon'),ht=document.getElementById('helpTxt'),ty=document.getElementById('bcTyping'),msg=document.getElementById('bcMsg'),opts=document.getElementById('bcOpts');
+const open=e=>{e.preventDefault();if(!bc.hidden)return;bc.hidden=false;ty.hidden=false;msg.hidden=true;opts.hidden=true;bot.classList.remove('poke');void bot.offsetWidth;bot.classList.add('poke');setTimeout(()=>{ty.hidden=true;msg.hidden=false;setTimeout(()=>opts.hidden=false,350)},900)};
+const close=()=>{bc.hidden=true};
+bot.addEventListener('click',open);ht.addEventListener('click',open);document.getElementById('bcX').onclick=close;
+bc.querySelectorAll('.bc-opts a').forEach(a=>a.addEventListener('click',close));
+document.addEventListener('click',e=>{if(!bc.hidden&&!e.target.closest('#botchat,.now'))close()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')close()})}
+
 const bot=document.querySelector('.maps.kon');if(bot){bot.addEventListener('pointerdown',()=>{bot.classList.remove('poke');void bot.offsetWidth;bot.classList.add('poke')});bot.addEventListener('animationend',e=>{if(e.animationName==='poke')bot.classList.remove('poke')})}
 })();
 </script>
@@ -670,11 +703,11 @@ res.addEventListener('click',()=>{res.classList.remove('on');q.value=''});
 document.addEventListener('click',e=>{if(!e.target.closest('.search'))res.classList.remove('on');if(!e.target.closest('#langBtn,#langMenu'))langMenu.classList.remove('on')});
 
 /* ---- Sprache ---- */
-const T={en:{search:'What are you looking for?',band:'STICKERS, MERCH & DRIFT –\nIT JUST HAPPENS!',jet:'NOW IN THE SHOP',ank:'Announcement',c1:'All',c2:'Music',c3:'Podcasts',c4:'Audiobooks',ph:'Placeholder image',sample:'Sample items – prices and images to follow.',kontakt:'Contact',msg:'Message',send:'Send',nlt:'New stickers, events and videos – straight to your inbox.',sub:'Subscribe',quote:'Don’t tell anyone... 🤫',stick:'New stickers!',find:'Find us',write:'Tell us',ask:'Stream now',soon:'The collection is coming soon.',tel:'Phone',mT:'Wait a second!',mP:'Get new stickers, events and videos first – straight to your inbox.',sub2:'Subscribe to newsletter',mNo:'No thanks'},
-fr:{ask:'Écouter maintenant',write:'Dis-le-nous',search:'Que cherches-tu ?',kontakt:'Contact',msg:'Message',send:'Envoyer',nlt:'Nouveaux stickers, événements et vidéos – directement dans ta boîte mail.',sub:"S'abonner",quote:'Don’t tell anyone... 🤫',stick:'Nouveaux stickers !',write:'Écris-nous',soon:'La collection arrive bientôt.',tel:'Téléphone',mT:'Attends une seconde !',mP:'Reçois en premier les nouveaux stickers, événements et vidéos – directement dans ta boîte mail.',sub2:"S'abonner à la newsletter",mNo:'Non merci',sample:'Articles d’exemple – prix et images à venir.'},
-it:{ask:'Ascolta ora',write:'Diccelo',search:'Cosa stai cercando?',kontakt:'Contatto',msg:'Messaggio',send:'Invia',nlt:'Nuovi sticker, eventi e video – direttamente nella tua casella di posta.',sub:'Iscriviti',quote:'Don’t tell anyone... 🤫',stick:'Nuovi sticker!',write:'Scrivici',soon:'La collezione arriva presto.',tel:'Telefono',mT:'Aspetta un attimo!',mP:'Ricevi per primo nuovi sticker, eventi e video – direttamente nella tua casella di posta.',sub2:'Iscriviti alla newsletter',mNo:'No, grazie',sample:'Articoli di esempio – prezzi e immagini in arrivo.'},
-es:{ask:'Escuchar ahora',write:'Dínoslo',search:'¿Qué estás buscando?',kontakt:'Contacto',msg:'Mensaje',send:'Enviar',nlt:'Nuevos stickers, eventos y vídeos – directamente en tu bandeja de entrada.',sub:'Suscribirse',quote:'Don’t tell anyone... 🤫',stick:'¡Nuevos stickers!',write:'Escríbenos',soon:'La colección llega pronto.',tel:'Teléfono',mT:'¡Espera un momento!',mP:'Recibe primero nuevos stickers, eventos y vídeos – directamente en tu bandeja de entrada.',sub2:'Suscribirse al newsletter',mNo:'No, gracias',sample:'Artículos de ejemplo – precios e imágenes próximamente.'},
-zh:{ask:'立即收听',write:'告诉我们',search:'你在找什么？',kontakt:'联系我们',msg:'留言',send:'发送',nlt:'新贴纸、活动和视频——直接发送到你的邮箱。',sub:'订阅',quote:'Don’t tell anyone... 🤫',stick:'新贴纸！',write:'给我们写信',soon:'系列即将推出。',tel:'电话',mT:'请稍等！',mP:'第一时间获取新贴纸、活动和视频——直接发送到你的邮箱。',sub2:'订阅新闻通讯',mNo:'不用了，谢谢',sample:'示例商品——价格和图片即将公布。'}};
+const T={en:{search:'What are you looking for?',band:'STICKERS, MERCH & DRIFT –\nIT JUST HAPPENS!',jet:'NOW IN THE SHOP',ank:'Announcement',c1:'All',c2:'Music',c3:'Podcasts',c4:'Audiobooks',ph:'Placeholder image',sample:'Sample items – prices and images to follow.',kontakt:'Contact',msg:'Message',send:'Send',nlt:'New stickers, events and videos – straight to your inbox.',sub:'Subscribe',quote:'Don’t tell anyone... 🤫',stick:'New stickers!',find:'Find us',write:'Tell us',ask:'Need help?',soon:'The collection is coming soon.',tel:'Phone',mT:'Wait a second!',mP:'Get new stickers, events and videos first – straight to your inbox.',sub2:'Subscribe to newsletter',mNo:'No thanks'},
+fr:{ask:'Besoin d’aide ?',write:'Dis-le-nous',search:'Que cherches-tu ?',kontakt:'Contact',msg:'Message',send:'Envoyer',nlt:'Nouveaux stickers, événements et vidéos – directement dans ta boîte mail.',sub:"S'abonner",quote:'Don’t tell anyone... 🤫',stick:'Nouveaux stickers !',write:'Écris-nous',soon:'La collection arrive bientôt.',tel:'Téléphone',mT:'Attends une seconde !',mP:'Reçois en premier les nouveaux stickers, événements et vidéos – directement dans ta boîte mail.',sub2:"S'abonner à la newsletter",mNo:'Non merci',sample:'Articles d’exemple – prix et images à venir.'},
+it:{ask:'Hai bisogno di aiuto?',write:'Diccelo',search:'Cosa stai cercando?',kontakt:'Contatto',msg:'Messaggio',send:'Invia',nlt:'Nuovi sticker, eventi e video – direttamente nella tua casella di posta.',sub:'Iscriviti',quote:'Don’t tell anyone... 🤫',stick:'Nuovi sticker!',write:'Scrivici',soon:'La collezione arriva presto.',tel:'Telefono',mT:'Aspetta un attimo!',mP:'Ricevi per primo nuovi sticker, eventi e video – direttamente nella tua casella di posta.',sub2:'Iscriviti alla newsletter',mNo:'No, grazie',sample:'Articoli di esempio – prezzi e immagini in arrivo.'},
+es:{ask:'¿Necesitas ayuda?',write:'Dínoslo',search:'¿Qué estás buscando?',kontakt:'Contacto',msg:'Mensaje',send:'Enviar',nlt:'Nuevos stickers, eventos y vídeos – directamente en tu bandeja de entrada.',sub:'Suscribirse',quote:'Don’t tell anyone... 🤫',stick:'¡Nuevos stickers!',write:'Escríbenos',soon:'La colección llega pronto.',tel:'Teléfono',mT:'¡Espera un momento!',mP:'Recibe primero nuevos stickers, eventos y vídeos – directamente en tu bandeja de entrada.',sub2:'Suscribirse al newsletter',mNo:'No, gracias',sample:'Artículos de ejemplo – precios e imágenes próximamente.'},
+zh:{ask:'需要帮助吗？',write:'告诉我们',search:'你在找什么？',kontakt:'联系我们',msg:'留言',send:'发送',nlt:'新贴纸、活动和视频——直接发送到你的邮箱。',sub:'订阅',quote:'Don’t tell anyone... 🤫',stick:'新贴纸！',write:'给我们写信',soon:'系列即将推出。',tel:'电话',mT:'请稍等！',mP:'第一时间获取新贴纸、活动和视频——直接发送到你的邮箱。',sub2:'订阅新闻通讯',mNo:'不用了，谢谢',sample:'示例商品——价格和图片即将公布。'}};
 const base={};document.querySelectorAll('[data-i]').forEach(e=>base[e.dataset.i]=e.textContent);base.search=q.placeholder;
 const langBtn=document.getElementById('langBtn'),langMenu=document.getElementById('langMenu');
 let lang='de';
@@ -765,11 +798,6 @@ au.addEventListener('play',setIcon);au.addEventListener('pause',setIcon);
 au.addEventListener('loadedmetadata',()=>{document.getElementById('tDur').textContent=fmt(au.duration)});
 au.addEventListener('timeupdate',()=>{document.getElementById('tCur').textContent=fmt(au.currentTime);document.getElementById('tFill').style.width=(au.duration?au.currentTime/au.duration*100:0)+'%'});
 au.addEventListener('ended',()=>{if(rep.getAttribute('aria-pressed')==='true'){au.currentTime=0;play()}else step(1)});
-{const sn=document.getElementById('streamNow'),sb=sn.querySelector('b');const PL={de:'Drück Play!',en:'Press play!',fr:'Appuie sur play !',it:'Premi play!',es:'¡Dale a play!',zh:'点击播放！'};let tO=0;
-const hint=()=>{clearTimeout(tO);sb.textContent=PL[lang]||PL.de;pp.classList.remove('nudge');void pp.offsetWidth;pp.classList.add('nudge')};
-const back=()=>{clearTimeout(tO);tO=setTimeout(()=>{sb.textContent=(T[lang]&&T[lang].ask)||base.ask},1800)};
-sn.addEventListener('mouseenter',hint);sn.addEventListener('mouseleave',back);sn.addEventListener('click',e=>{e.preventDefault();hint();back()});
-pp.addEventListener('animationend',()=>pp.classList.remove('nudge'))}
 pp.addEventListener('click',()=>{if(au.paused){userPaused=false;play()}else{userPaused=true;au.pause()}});
 document.getElementById('nextT').addEventListener('click',()=>{userPaused=false;step(1)});
 document.getElementById('prevT').addEventListener('click',()=>{userPaused=false;if(au.currentTime>3){au.currentTime=0;play()}else step(-1)});
