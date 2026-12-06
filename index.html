@@ -539,6 +539,9 @@ body.mob .bigwrap{padding:14px}
 body.mob .bigwrap .big{margin:0}
 </style>
 <style>
+body.mob{padding-bottom:96px}
+</style>
+<style>
 /* ===== Animationen ===== */
 @keyframes inUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 @keyframes inFade{from{opacity:0}to{opacity:1}}
@@ -685,7 +688,7 @@ body.mob .big .cap b{font-size:20px}
 body.mob .rp{overflow:visible;padding:14px}
 body.mob .meta h3{font-size:22px}
 body.mob .vol{justify-content:center;gap:28px;padding:18px 0 6px}
-body.mob .bar{position:relative;display:flex;align-items:center;gap:10px;padding:8px 10px 10px;border-radius:10px;background:#2a2a2a;box-shadow:0 8px 24px rgba(0,0,0,.6)}
+body.mob .bar{position:fixed!important;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:45;animation:none!important;display:flex;align-items:center;gap:10px;padding:8px 10px 10px;border-radius:10px;background:#2a2a2a;box-shadow:0 8px 24px rgba(0,0,0,.6)}
 body.mob .now{flex:1;min-width:0;gap:10px}
 body.mob .maps{width:44px;height:44px}
 body.mob .maps svg{width:22px;height:28px}
@@ -733,7 +736,7 @@ const fit=()=>{const w=innerWidth,mob=w<700;document.body.classList.toggle('mob'
   {const bigEl=document.querySelector('.big'),rpEl=mainEl.querySelector('.rp');let bw=document.getElementById('bigWrap');if(!bw){bw=document.createElement('div');bw.id='bigWrap';bw.className='panel bigwrap'}
    if(mob){if(bigEl.parentNode!==bw)bw.appendChild(bigEl);if(bw.previousElementSibling!==rpEl)rpEl.after(bw);bw.style.display=onHome?'':'none'}
    else{if(bigEl.previousElementSibling!==heroEl)heroEl.after(bigEl);if(bw.parentNode)bw.remove()}}
-  if(mob&&barEl.nextElementSibling!==volEl)volEl.before(barEl);if(!mob&&barEl.parentNode!==app)mainEl.after(barEl);
+  if(mob&&barEl.parentNode!==document.body)document.body.appendChild(barEl);if(!mob&&barEl.parentNode!==app)mainEl.after(barEl);
   if(mob){app.classList.remove('fit');app.style.transform='';return}
   const h=innerHeight,k=Math.min(w/1266,h/728);app.classList.add('fit');
   app.style.transform=`translate(${(w-1266*k)/2}px,${(h-728*k)/2}px) scale(${k})`};
