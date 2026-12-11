@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Fridolin</title>
+<title>fridolin</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Barlow+Condensed:ital,wght@1,800&family=Great+Vibes&family=Playfair+Display:ital,wght@1,500;1,600&family=Dancing+Script:wght@700&family=Damion&display=swap" rel="stylesheet">
@@ -1175,7 +1175,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.classList.con
 /* ---- Teilen-Button ---- */
 const toast=document.getElementById('toast');let tT=0;
 const showToast=m=>{toast.textContent=m;toast.classList.add('on');clearTimeout(tT);tT=setTimeout(()=>toast.classList.remove('on'),2600)};
-document.getElementById('shareBtn')?.addEventListener('click',async()=>{const url=location.origin+location.pathname,data={title:"Fridolin",text:"Schau dir Fashion by Fridolin an!",url};
+document.getElementById('shareBtn')?.addEventListener('click',async()=>{const url=location.origin+location.pathname,data={title:"fridolin",text:"Schau dir Fashion by Fridolin an!",url};
   if(navigator.share){try{await navigator.share(data)}catch(e){}return}
   try{await navigator.clipboard.writeText(url);showToast(lang==='en'?'Link copied!':'Link kopiert!')}catch(e){showToast(url)}});
 
