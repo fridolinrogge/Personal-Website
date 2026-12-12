@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kontakt</title>
+<meta name="description" content="Wir begleiten dich Schritt für Schritt auf dem Weg zu deinen Zielen. Jetzt Erstgespräch anfragen.">
+<link rel="icon" href="/assets/favicon.png" type="image/png">
+<link rel="preload" href="/assets/fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=1">
+</head>
+<body>
+<a class="skip" href="#main">Zum Inhalt springen</a>
+<header class="hdr">
+  <div class="wrap hdr-in">
+    <a class="logo" href="/" aria-label="markemate – Startseite"><img src="/assets/logo.webp" alt="Fridolin" width="120" height="68"></a>
+    <button class="burger" aria-label="Menü öffnen" aria-expanded="false" onclick="var o=document.body.classList.toggle('menu');this.setAttribute('aria-expanded',o)"><span></span><span></span><span></span></button>
+    <nav class="nav" aria-label="Hauptnavigation"><a href="/">Home</a><div class="dd"><a href="/leistungen/">Leistungen <span class="car">▾</span></a><div class="ddm"><a href="/leistungen/analysen/">Analysen</a><a href="/leistungen/kampagnen/">Kampagnen</a><a href="/leistungen/optimierung/">Optimierung</a></div></div><a href="/anfrage/" class="on">Anfrage</a></nav>
+  </div>
+</header>
+<main id="main">
+<section class="intro"><h2 class="w">Bereit für dein Erstgespräch?</h2></section>
+<section class="contact">
+  <div class="c-left">
+    <h2 class="k">Kontakt</h2>
+    <p class="k">Tel.: <a href="tel:+4917644423951">+49 176 444 23 951</a></p>
+    <p class="k">Mail: <a href="mailto:info@markemate.com">info@markemate.com</a></p>
+    <p class="social"><a href="https://www.linkedin.com/in/fridolin-rogge-381481223/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4v11H3zm6.5 0h3.8v1.6h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1v5.36h-4v-4.75c0-1.13-.02-2.6-1.58-2.6-1.59 0-1.83 1.24-1.83 2.52v4.83h-4z"/></svg></a></p>
+    <div class="addr">
+      <p><strong>markemate</strong><br>Berliner Str. 26D<br>14467 Potsdam</p>
+      <a class="btn-d" href="https://www.google.com/maps/search/?api=1&amp;query=Berliner+Stra%C3%9Fe+26D%2C+14467+Potsdam" target="_blank" rel="noopener">In Google Maps öffnen</a>
+    </div>
+  </div>
+  <form class="c-form" id="anfrage" novalidate>
+    <label>Name*<input name="name" required autocomplete="name"></label>
+    <label>E-Mail<input name="email" type="email" required autocomplete="email"></label>
+    <label>Nachricht<textarea name="nachricht" rows="7" required></textarea></label>
+    <input name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <p class="hint">* Kennzeichnet erforderliche Felder</p>
+    <p class="ds">Mit dem Absenden werden deine Angaben zur Bearbeitung der Anfrage verwendet. Mehr dazu in der <a href="/datenschutzerklarung/">Datenschutzerklärung</a>.</p>
+    <button type="submit">Senden</button>
+    <p class="msg" role="status"></p>
+  </form>
+</section>
+<section class="hours">
+  <h2 class="k">Geschäftszeiten</h2>
+  <table><tr><td>Mo - Fr</td><td>10:00 am - 10:00 pm</td></tr><tr><td>Sa - So</td><td>Geschlossen</td></tr></table>
+</section>
+<script>
+document.getElementById('anfrage').addEventListener('submit',async function(e){
+  e.preventDefault();var f=this,m=f.querySelector('.msg'),b=f.querySelector('button');
+  if(!f.name.value.trim()||!f.nachricht.value.trim()||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.email.value)){m.textContent='Bitte Name, gültige E-Mail und Nachricht angeben.';m.className='msg err';return;}
+  b.disabled=true;m.textContent='Wird gesendet …';m.className='msg';
+  try{var r=await fetch('/anfrage.php',{method:'POST',body:new FormData(f)});var j=await r.json();
+    if(j.ok){f.reset();m.textContent='Danke! Deine Anfrage ist angekommen – wir melden uns bald.';m.className='msg ok';}
+    else throw 0;}catch(_){m.textContent='Das hat leider nicht geklappt. Schreib uns gern direkt an info@markemate.com.';m.className='msg err';}
+  b.disabled=false;});
+</script>
+</main>
+<footer class="ftr">
+  <p>© Copyright. All rights reserved.</p>
+  <p><a href="/impressum/">Impressum</a> I <a href="/datenschutzerklarung/">Datenschutzerklärung</a> I <a href="/agb/">AGB</a></p>
+</footer>
+</body>
+</html>
