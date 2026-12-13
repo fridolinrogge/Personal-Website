@@ -313,6 +313,7 @@ html body .stk .ph-stud{background:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba
 html body .stk .ph-earring{background-position:0 0,center 35%!important}.sc-bg .spr{transform-origin:50% 55%!important;transition:scale .45s cubic-bezier(.2,.8,.2,1),filter .45s!important}
 .sc-bg .spr.hv{translate:none!important;scale:1.07!important;z-index:2;filter:brightness(1.06) drop-shadow(0 10px 12px rgba(0,0,0,.35))!important;animation:spbreathe 2.4s ease-in-out .45s infinite!important}
 @keyframes spbreathe{0%,100%{scale:1.07}50%{scale:1.09}}.ac-it[data-i="0"]:not(.fx) img,.ac-it[data-i="1"]:not(.fx) img{filter:drop-shadow(0 3px 2px rgba(0,0,0,.28))}
+.ac-it{transition:left .9s cubic-bezier(.2,.8,.2,1),top .9s cubic-bezier(.2,.8,.2,1),width .9s cubic-bezier(.2,.8,.2,1),height .9s cubic-bezier(.2,.8,.2,1),transform .4s,filter .4s}.ac-it.fx img{animation:none!important}html body.pda #pdImg.pd-img img{animation:none!important}
 .ac-it[data-i="2"] img{object-fit:contain;object-position:50% 100%}html body.pdb #pdImg.pd-img img{inset:20% 8%!important;width:84%!important;height:60%!important;object-fit:contain;filter:drop-shadow(0 22px 20px rgba(0,0,0,.55))!important}
 /* mobile tuning */
 body.mob #pdImg.pd-img{aspect-ratio:1/1!important;height:auto!important}
@@ -1564,11 +1565,11 @@ const r=await fetch('anfrage.php',{method:'POST',body:fd});const j=await r.json(
 m.classList.add('done');f.reset()}catch(_){ok.innerHTML='Das Senden hat gerade nicht geklappt. Schreib uns gern direkt an <a href="mailto:info@fridolinrogge.de" style="color:#fff">info@fridolinrogge.de</a>.'}finally{b.disabled=false}})})();</script><script>(()=>{const st=document.querySelector('.ac-stage');if(!st)return;const its=[...st.querySelectorAll('.ac-it')],dim=st.querySelector('.ac-dim'),cta=document.querySelector('.ac-cta'),nm=document.getElementById('acName'),lk=document.getElementById('acLink');
 const N=['Ohrhänger','Ohrstecker','Gürtel'];let cur=null,tt=0;
 const label=i=>{const t=i<0?'Accessoires':N[i];clearTimeout(tt);if(nm.textContent===t){cta.classList.remove('fade');return}cta.classList.add('fade');tt=setTimeout(()=>{nm.textContent=t;if(i>=0)lk.href='#p-'+encodeURIComponent(N[i]);cta.classList.remove('fade')},250)};
-const close=()=>{if(cur){cur.style.transform='';cur.classList.remove('fx');cur=null}st.classList.remove('on');label(-1)};
+const close=()=>{if(cur){if(cur.dataset.os!=null)cur.setAttribute('style',cur.dataset.os);cur.classList.remove('fx');cur=null}st.classList.remove('on');label(-1)};
 const focus=el=>{if(cur===el){close();return}close();const sr=st.getBoundingClientRect(),er=el.getBoundingClientRect(),k=sr.width/st.offsetWidth||1;
 const ew=er.width/k,eh=er.height/k,ex=(er.left-sr.left)/k+ew/2,ey=(er.top-sr.top)/k+eh/2;const W=st.offsetWidth,H=st.offsetHeight;
 const tw=el.dataset.i==='2'?W*(W<600?0.85:0.55):Math.min(W*(W<600?0.5:0.26),H*0.42*ew/eh);const sc=Math.min(tw/ew,(H*0.5)/eh);
-el.style.transform=`translate(${W/2-ex}px,${H*0.42-ey}px) scale(${sc})`;el.classList.add('fx');cur=el;st.classList.add('on');label(+el.dataset.i)};
+const wr=el.offsetParent.getBoundingClientRect(),ox=(wr.left-sr.left)/k,oy=(wr.top-sr.top)/k,nw=ew*sc,nh=eh*sc;el.dataset.os=el.getAttribute('style');el.style.left=(W/2-ox-nw/2)+'px';el.style.top=(H*0.42-oy-nh/2)+'px';el.style.width=nw+'px';el.style.height=nh+'px';el.classList.add('fx');cur=el;st.classList.add('on');label(+el.dataset.i)};
 its.forEach(el=>el.addEventListener('click',e=>{e.stopPropagation();focus(el)}));its.forEach(el=>{el.addEventListener('mouseenter',()=>{if(!cur)label(+el.dataset.i)});el.addEventListener('mouseleave',()=>{if(!cur)label(-1)})});dim.addEventListener('click',close);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&cur)close()});
 const f=()=>{const on=location.hash==='#jewelry';document.body.classList.toggle('acv',on);close()};addEventListener('hashchange',f);f();
